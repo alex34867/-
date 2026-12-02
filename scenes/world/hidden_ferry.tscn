@@ -1,0 +1,94 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area_backdrop.gd" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/npc_spawner.gd" id="3_npc_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/components/spawn_point.tscn" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/components/edge_portal.tscn" id="5_edge"]
+[ext_resource type="PackedScene" path="res://scenes/components/day_night_lighting.tscn" id="6_lighting"]
+[ext_resource type="Script" path="res://scripts/components/ambience_zone.gd" id="7_ambience"]
+[ext_resource type="PackedScene" path="res://scenes/components/ambient_particles.tscn" id="8_particles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(660, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(20, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_water"]
+size = Vector2(340, 360)
+
+[node name="HiddenFerry" type="Node2D" groups=["gameplay_world"]]
+script = ExtResource("1_backdrop")
+style = "ferry"
+
+[node name="DayNightLighting" parent="." instance=ExtResource("6_lighting")]
+
+[node name="AmbienceZone" type="Node" parent="."]
+script = ExtResource("7_ambience")
+track = "dock_water"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SpawnFromDock" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(150, 260)
+spawn_id = "from_dock"
+
+[node name="WorldCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BoundaryTop" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, -10)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryBottom" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, 370)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryLeft" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="BoundaryRight" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="WaterBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(470, 180)
+shape = SubResource("RectangleShape2D_water")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 260)
+
+[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("3_npc_spawner")
+location_id = "hidden_ferry"
+
+[node name="ReturnToDock" parent="." instance=ExtResource("5_edge")]
+position = Vector2(30, 220)
+target_scene = "res://scenes/world/dock.tscn"
+target_spawn = "from_ferry"
+edge_label = "← 回到码头"
+
+[node name="WaterGlints" parent="." instance=ExtResource("8_particles")]
+z_index = 1
+effect = "water_glints"
+spawn_rect = Rect2(300, 0, 340, 360)
+count = 12
+seed_value = 41
+
+[node name="FerrySign" type="Label" parent="."]
+z_index = 2
+offset_left = 30.0
+offset_top = 64.0
+offset_right = 250.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.79, 0.64, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.09, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "晚 风 旧 渡 口"
+horizontal_alignment = 1
+vertical_alignment = 1

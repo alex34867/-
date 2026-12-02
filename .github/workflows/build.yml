@@ -1,0 +1,108 @@
+name: Build game
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.3-stable"
+  GODOT_TEMPLATE_VERSION: "4.3.stable"
+  GODOT_BIN: "Godot_v4.3-stable_linux.x86_64"
+
+jobs:
+  export:
+    name: Export Windows and macOS
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            unzip zip libfontconfig1 libxcursor1 libxinerama1 \
+            libxrandr2 libxi6 libgl1 libasound2
+
+      - name: Cache Godot and export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .ci/godot
+            ~/.local/share/godot/export_templates/4.3.stable
+          key: godot-4.3-stable-export-v1
+
+      - name: Download Godot and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/godot /tmp/godot-download /tmp/godot-templates
+          curl -fsSL --retry 3 -o /tmp/godot-download/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q /tmp/godot-download/godot.zip -d .ci/godot
+          chmod +x ".ci/godot/${GODOT_BIN}"
+
+          curl -fsSL --retry 3 -o /tmp/godot-download/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q /tmp/godot-download/templates.tpz -d /tmp/godot-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_VERSION}"
+          cp -R /tmp/godot-templates/templates/. \
+            "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_VERSION}/"
+
+      - name: Ensure Godot is executable
+        run: chmod +x ".ci/godot/${GODOT_BIN}"
+
+      - name: Import project
+        run: |
+          ".ci/godot/${GODOT_BIN}" --headless --path "$GITHUB_WORKSPACE" --import
+
+      - name: Export Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows
+          ".ci/godot/${GODOT_BIN}" --headless --path "$GITHUB_WORKSPACE" \
+            --export-release "Windows Desktop" "build/windows/XiangnongXinchai.exe"
+          test -f "build/windows/XiangnongXinchai.exe"
+
+      - name: Export macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/macos
+          ".ci/godot/${GODOT_BIN}" --headless --path "$GITHUB_WORKSPACE" \
+            --export-release "macOS" "build/macos/XiangnongXinchai.zip"
+          test -f "build/macos/XiangnongXinchai.zip"
+
+      - name: List build outputs
+        run: find build -maxdepth 3 -type f -printf "%p  %k KB\n"
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiangnong-xinchai-windows
+          path: build/windows
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload macOS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiangnong-xinchai-macos
+          path: build/macos
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,139 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/town.gd" id="1_town"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/npc_spawner.gd" id="3_npc_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/components/spawn_point.tscn" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/components/scene_portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" path="res://scenes/components/day_night_lighting.tscn" id="6_lighting"]
+[ext_resource type="PackedScene" path="res://scenes/components/ending_point.tscn" id="7_ending_point"]
+[ext_resource type="PackedScene" path="res://scenes/components/edge_portal.tscn" id="8_edge"]
+[ext_resource type="Script" path="res://scripts/components/ambience_zone.gd" id="9_ambience"]
+[ext_resource type="PackedScene" path="res://scenes/components/ambient_particles.tscn" id="10_particles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(660, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(20, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bakery"]
+size = Vector2(170, 105)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post_office"]
+size = Vector2(160, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lower_house"]
+size = Vector2(105, 70)
+
+[node name="Town" type="Node2D" groups=["gameplay_world"]]
+script = ExtResource("1_town")
+
+[node name="DayNightLighting" parent="." instance=ExtResource("6_lighting")]
+
+[node name="AmbienceZone" type="Node" parent="."]
+script = ExtResource("9_ambience")
+track = "alley_wind"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SpawnFromPostOffice" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(500, 200)
+spawn_id = "from_post_office"
+
+[node name="SpawnFromWaterside" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(320, 310)
+spawn_id = "from_waterside"
+
+[node name="WorldCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BoundaryTop" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, -10)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryBottom" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, 370)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryLeft" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="BoundaryRight" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="BakeryBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(145, 97.5)
+shape = SubResource("RectangleShape2D_bakery")
+
+[node name="PostOfficeBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(500, 95)
+shape = SubResource("RectangleShape2D_post_office")
+
+[node name="LowerLeftHouseBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(87.5, 293)
+shape = SubResource("RectangleShape2D_lower_house")
+
+[node name="LowerRightHouseBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(552.5, 293)
+shape = SubResource("RectangleShape2D_lower_house")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 264)
+
+[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("3_npc_spawner")
+location_id = "town"
+
+[node name="PostOfficeDoor" parent="." instance=ExtResource("5_portal")]
+position = Vector2(500, 168)
+target_scene = "res://scenes/world/post_office.tscn"
+target_spawn = "from_town"
+prompt_text = "E  进入邮局"
+
+[node name="FallingLeaves" parent="." instance=ExtResource("10_particles")]
+z_index = 2
+effect = "leaves"
+spawn_rect = Rect2(0, 0, 640, 360)
+count = 14
+seed_value = 11
+
+[node name="EndingPoint" parent="." instance=ExtResource("7_ending_point")]
+position = Vector2(588, 240)
+
+[node name="EdgeToWaterside" parent="." instance=ExtResource("8_edge")]
+position = Vector2(320, 348)
+target_scene = "res://scenes/world/waterside_alley.tscn"
+target_spawn = "from_town"
+edge_label = "↓ 临水小巷"
+
+[node name="BuildingLabels" type="Node2D" parent="."]
+
+[node name="BakeryLabel" type="Label" parent="BuildingLabels"]
+z_index = 2
+offset_left = 116.0
+offset_top = 72.0
+offset_right = 174.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2, 0.14, 0.1, 1)
+theme_override_font_sizes/font_size = 9
+text = "面包房"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PostOfficeLabel" type="Label" parent="BuildingLabels"]
+z_index = 2
+offset_left = 466.0
+offset_top = 70.0
+offset_right = 534.0
+offset_bottom = 86.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2, 0.14, 0.1, 1)
+theme_override_font_sizes/font_size = 9
+text = "邮局"
+horizontal_alignment = 1
+vertical_alignment = 1

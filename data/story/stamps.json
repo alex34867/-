@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "_comment": "六封信对应六枚邮票。type 区分普通邮票与隐藏信件专属邮票。",
+  "stamps": [
+    {
+      "id": "stamp_letter_01_lantern",
+      "name": "留灯邮票",
+      "description": "一扇为夜归人亮到很晚的窗。完成《给总在黄昏留灯的人》后获得。",
+      "type": "normal",
+      "source_letter_id": "letter_01",
+      "accent_color": "#e8c36a"
+    },
+    {
+      "id": "stamp_letter_02_musicbox",
+      "name": "八音盒邮票",
+      "description": "一只走调却仍然温柔的八音盒。完成《修不好的八音盒》后获得。",
+      "type": "normal",
+      "source_letter_id": "letter_02",
+      "accent_color": "#c9a86a"
+    },
+    {
+      "id": "stamp_letter_03_babysbreath",
+      "name": "满天星邮票",
+      "description": "一小束没有署名的花。完成《花店最后一束满天星》后获得。",
+      "type": "normal",
+      "source_letter_id": "letter_03",
+      "accent_color": "#d9b7c8"
+    },
+    {
+      "id": "stamp_letter_04_lastbus",
+      "name": "末班车邮票",
+      "description": "夜色里的车灯和一张旧车票。完成《夜班末班车》后获得。",
+      "type": "normal",
+      "source_letter_id": "letter_04",
+      "accent_color": "#8aa0c8"
+    },
+    {
+      "id": "stamp_letter_05_goodbye",
+      "name": "道别邮票",
+      "description": "一张被反复折过的信纸。完成《写给没来得及道别的人》后获得。",
+      "type": "normal",
+      "source_letter_id": "letter_05",
+      "accent_color": "#b8c6b0"
+    },
+    {
+      "id": "stamp_letter_06_echo",
+      "name": "回声邮票",
+      "description": "把邮票贴近耳边，能听见极轻的风声。隐藏信件《巷尾的回声》专属。",
+      "type": "hidden_exclusive",
+      "source_letter_id": "letter_06",
+      "accent_color": "#c78be0"
+    }
+  ]
+}

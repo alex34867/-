@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "_comment": "六封治愈叙事信件。每封信含 2-3 个收信人分支，分支拥有独立对白、情绪基调、主线变量与结局进度。",
+  "letters": [
+    {
+      "id": "letter_01",
+      "title": "给总在黄昏留灯的人",
+      "summary": "一封只写着“给总在黄昏留灯的人”的信。没有名字，也没有门牌。",
+      "is_hidden": false,
+      "is_mainline": true,
+      "reward_stamp_id": "stamp_letter_01_lantern",
+      "prerequisites": {},
+      "clues": [
+        {
+          "id": "clue_bakery_light",
+          "title": "黄昏的灯",
+          "description": "面包房后窗的灯总在黄昏亮起，灯下压着一张没有落款的便条。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_01",
+                "equals": "baker"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_01"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "baker_idle_01"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_elder_old_stamp",
+          "title": "旧邮戳",
+          "description": "阿婆的相框后藏着一张缺角的旧邮票，邮戳停在多年前的冬天。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_01",
+                "equals": "elder"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_01"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "night"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "elder_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "baker",
+          "branch_id": "letter_01_baker_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温暖喜悦",
+          "summary": "阿岚认出这是夜班老客人的字迹。炉火与灯都亮着，她决定把回信写在明天的面包纸袋上。",
+          "dialogue": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "这字迹……是以前夜班的老客人。"
+            },
+            {
+              "speaker": "面包师阿岚",
+              "text": "她总说，只要炉火不灭，就还会有回信。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "阿岚把信收进围裙口袋。后窗的灯，比往常亮得更久。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_01": "baker"
+            },
+            "mainline_flags": {
+              "letter_01_recipient": "baker",
+              "letter_01_light_kept": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 8
+            }
+          }
+        },
+        {
+          "npc_id": "elder",
+          "branch_id": "letter_01_elder_regret",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "阿婆认出这是已故老伴的字。她把信收在旧相框旁，允许自己想念，也允许自己继续好好生活。",
+          "dialogue": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "这是老陈的字。他走了三年，可有些话，我还是会在晾衣服的时候想起来。"
+            },
+            {
+              "speaker": "巷口阿婆",
+              "text": "信我收下。别担心，我不是一直在等。我只是偶尔想他。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她把信压在旧相框旁，顺手给窗台的植物浇了水。雨声很轻。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_01": "elder"
+            },
+            "mainline_flags": {
+              "letter_01_recipient": "elder",
+              "letter_01_old_stamp_kept": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_02",
+      "title": "修不好的八音盒",
+      "summary": "一只发条断掉的八音盒，附着一封写给“还记得那段旋律的人”的信。",
+      "is_hidden": false,
+      "is_mainline": true,
+      "reward_stamp_id": "stamp_letter_02_musicbox",
+      "prerequisites": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_01"
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "clue_library_slip",
+          "title": "借书卡",
+          "description": "旧乐谱里夹着一张借书卡，同一个名字借过很多次，却从未把书带走。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_02",
+                "equals": "librarian"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_02"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "librarian_idle_01"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_watch_stopped",
+          "title": "停在八点十七分的表",
+          "description": "修表匠的工作台上有一只表，指针停在八点十七分，不再走动。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_02",
+                "equals": "watchmaker"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_02"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "night"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "watchmaker_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "watchmaker",
+          "branch_id": "letter_02_watchmaker_release",
+          "tone_tag": "release",
+          "tone_label": "释然",
+          "summary": "陆叔没有强行修好八音盒，只让它停在最好听的那个音上。有些东西留在原处，也是一种完整。",
+          "dialogue": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "齿轮断在里面了。硬修，会连最后一点声音也弄丢。"
+            },
+            {
+              "speaker": "修表匠陆叔",
+              "text": "让它停在这个音上吧。不是所有东西都需要重新走动。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "傍晚，店里第一次没有钟表走动的声音。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_02": "watchmaker"
+            },
+            "mainline_flags": {
+              "letter_02_recipient": "watchmaker",
+              "letter_02_music_kept": true
+            },
+            "ending_progress_add": {
+              "ending_release": 8
+            }
+          }
+        },
+        {
+          "npc_id": "librarian",
+          "branch_id": "letter_02_librarian_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温暖喜悦",
+          "summary": "小满在旧乐谱里找到了那段旋律，让孩子们用口哨把最后一句补齐。走调的曲子，被很多人一起接住。",
+          "dialogue": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "这段旋律我在一本旧乐谱里见过。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她把八音盒放在窗边，孩子们吹着走调的口哨，把它补完了。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "听，它没有坏。只是换了一种声音。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_02": "librarian"
+            },
+            "mainline_flags": {
+              "letter_02_recipient": "librarian",
+              "letter_02_song_shared": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 8
+            }
+          }
+        },
+        {
+          "npc_id": "postmaster",
+          "branch_id": "letter_02_postmaster_regret",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "老周认出盒底的名字，也认出寄信的人。信来得晚了些，他把八音盒收好，也替这段旋律留了一盏灯。",
+          "dialogue": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "这个名字……去年冬天来过邮局。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "寄信的人已经走远了。可这封信既然到了，就还算数。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "老周把八音盒放进抽屉，给邮局的窗台换了只新灯泡。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_02": "postmaster"
+            },
+            "mainline_flags": {
+              "letter_02_recipient": "postmaster",
+              "letter_02_dead_letter_kept": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_03",
+      "title": "花店最后一束满天星",
+      "summary": "花店门口留下最后一束满天星，信上写着“给每天都路过却从不抬头的人”。",
+      "is_hidden": false,
+      "is_mainline": true,
+      "reward_stamp_id": "stamp_letter_03_babysbreath",
+      "prerequisites": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_02"
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "clue_elder_anniversary",
+          "title": "旧相册里的花",
+          "description": "阿婆的旧相册里夹着一枝干枯的满天星，颜色淡得几乎看不见。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_03",
+                "equals": "elder"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_03"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "elder_idle_02"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_flower_language",
+          "title": "满天星的花语",
+          "description": "花店墙上写着一行小字：满天星不是告别，是“我还在”。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_03",
+                "equals": "florist"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_03"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "florist_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "florist",
+          "branch_id": "letter_03_florist_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温柔喜悦",
+          "summary": "阿澄把满天星重新扎成一小束，送给每天路过却从不抬头的老人。老人第一次笑了。",
+          "dialogue": [
+            {
+              "speaker": "花店阿澄",
+              "text": "这束花不是没人要，只是送花的人不好意思抬头。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她把花添了一张空白卡，递给每天经过门口的老人。"
+            },
+            {
+              "speaker": "花店阿澄",
+              "text": "他笑了。原来花真的会替人说话。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_03": "florist"
+            },
+            "mainline_flags": {
+              "letter_03_recipient": "florist",
+              "letter_03_flowers_given": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 8
+            }
+          }
+        },
+        {
+          "npc_id": "elder",
+          "branch_id": "letter_03_elder_regret",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "阿婆一眼认出这是老头子每年会买的花。今年也有人记得，只是送花的人不在了。",
+          "dialogue": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "满天星啊。老头子以前每年都买，说花小，拿在手里不累。"
+            },
+            {
+              "speaker": "巷口阿婆",
+              "text": "今年也有人记得。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她挑出一枝，夹进旧相册。干花在纸页间留下极淡的颜色。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_03": "elder"
+            },
+            "mainline_flags": {
+              "letter_03_recipient": "elder",
+              "letter_03_anniversary_remembered": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 8
+            }
+          }
+        },
+        {
+          "npc_id": "librarian",
+          "branch_id": "letter_03_librarian_release",
+          "tone_tag": "release",
+          "tone_label": "释然",
+          "summary": "小满把花放在还书台上，说这是朋友搬走前留下的告别。她只留最细的一枝，夹进一本没人借过的诗集。",
+          "dialogue": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "这是告别用的花。送花的人已经搬走了。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她只留下最细的一枝，夹进一本很久没人借过的诗集。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "有些告别，不必被谁看见。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_03": "librarian"
+            },
+            "mainline_flags": {
+              "letter_03_recipient": "librarian",
+              "letter_03_goodbye_kept": true
+            },
+            "ending_progress_add": {
+              "ending_release": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_04",
+      "title": "夜班末班车",
+      "summary": "一张旧车票和一封短短的信，收信人写着“那晚没赶上末班车的人”。",
+      "is_hidden": false,
+      "is_mainline": true,
+      "reward_stamp_id": "stamp_letter_04_lastbus",
+      "prerequisites": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_03"
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "clue_watch_ticket",
+          "title": "车票背面",
+          "description": "旧车票背面写着“再等三分钟”。字迹被反复描过，边角已经起毛。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_04",
+                "equals": "watchmaker"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_04"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "watchmaker_idle_02"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_last_bus",
+          "title": "末班车灯",
+          "description": "邮局窗外的末班车会多亮一会儿灯，像在等一个没有上车的人。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_04",
+                "equals": "postmaster"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_04"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "night"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "postmaster_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "postmaster",
+          "branch_id": "letter_04_postmaster_release",
+          "tone_tag": "release",
+          "tone_label": "释然",
+          "summary": "老周把信举向末班车的方向。末班车不会真的等谁，但灯会，他也愿意替那盏灯多留一会儿。",
+          "dialogue": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "末班车不会真的等谁，但灯会。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "车灯从巷口扫过，他把信投进空空的邮袋，像送走一位迟到的乘客。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "明晚还有末班车。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_04": "postmaster"
+            },
+            "mainline_flags": {
+              "letter_04_recipient": "postmaster",
+              "letter_04_night_bus_waits": true
+            },
+            "ending_progress_add": {
+              "ending_release": 8
+            }
+          }
+        },
+        {
+          "npc_id": "watchmaker",
+          "branch_id": "letter_04_watchmaker_regret",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "陆叔看着信里错过的那一站。那晚他把钟拨快了三分钟，但时间没有因此停下，他也不想再停在原地。",
+          "dialogue": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "那天我把钟拨快了三分钟。"
+            },
+            {
+              "speaker": "修表匠陆叔",
+              "text": "我以为三分钟很短。后来才知道，错过就是错过，但日子还会往前走。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "墙上的钟重新走动。他给那只旧表上了弦。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_04": "watchmaker"
+            },
+            "mainline_flags": {
+              "letter_04_recipient": "watchmaker",
+              "letter_04_time_forgiven": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 8
+            }
+          }
+        },
+        {
+          "npc_id": "librarian",
+          "branch_id": "letter_04_librarian_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温暖",
+          "summary": "小满把末班车的故事写下来，改了一个结尾。故事里的两个人赶上了车，也在下一站一起下车。",
+          "dialogue": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "如果现实里没赶上，故事里可以赶上。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她把稿纸放进童话集，没有署名。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "这次，他们一起下车了。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_04": "librarian"
+            },
+            "mainline_flags": {
+              "letter_04_recipient": "librarian",
+              "letter_04_story_rewritten": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_05",
+      "title": "写给没来得及道别的人",
+      "summary": "一封没有寄出的道别信。纸角被反复折过，像有人一直没有勇气把它放进邮筒。",
+      "is_hidden": false,
+      "is_mainline": true,
+      "reward_stamp_id": "stamp_letter_05_goodbye",
+      "prerequisites": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_04"
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "clue_florist_goodbye",
+          "title": "道别用花",
+          "description": "花店的工作台上留着一束没有送出的花，卡片上写着“给还活着的人”。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "choice",
+                "key": "letter_05",
+                "equals": "florist"
+              },
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_05"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "florist_idle_02"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_unsent_goodbye",
+          "title": "书页折角",
+          "description": "图书馆有一本没人借的书，某一页折了角。旁边有一行被擦掉的铅笔字：等我准备好。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_05"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "night"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "librarian_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "elder",
+          "branch_id": "letter_05_elder_regret",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "阿婆把信读给窗边的旧相框听，把没来得及说的道别说完。她允许自己想念，也给自己煮了一碗热面。",
+          "dialogue": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "这封信，我读给他听。"
+            },
+            {
+              "speaker": "巷口阿婆",
+              "text": "这次，我好好说再见了。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她把信叠好，去厨房给自己煮了一碗面。窗外的雨渐渐小了。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_05": "elder"
+            },
+            "mainline_flags": {
+              "letter_05_recipient": "elder",
+              "letter_05_goodbye_said": true,
+              "final_tone_regret": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 10
+            }
+          }
+        },
+        {
+          "npc_id": "florist",
+          "branch_id": "letter_05_florist_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温暖喜悦",
+          "summary": "阿澄用满天星和旧信纸扎了一束花，送给寄信人的旧友。对方接过花，说了一句很久没说过的话。",
+          "dialogue": [
+            {
+              "speaker": "花店阿澄",
+              "text": "道别不是把花放下，是把花递给还在这里的人。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "旧友接过花，愣了很久，才说：我还记得。"
+            },
+            {
+              "speaker": "花店阿澄",
+              "text": "那就够了。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_05": "florist"
+            },
+            "mainline_flags": {
+              "letter_05_recipient": "florist",
+              "letter_05_flowers_for_living": true,
+              "final_tone_warm": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 10
+            }
+          }
+        },
+        {
+          "npc_id": "postmaster",
+          "branch_id": "letter_05_postmaster_release",
+          "tone_tag": "release",
+          "tone_label": "释然",
+          "summary": "老周没有写地址，只把信放进夜班邮袋。寄不出去的，就交给风。第二天的风，把纸页吹得平平整整。",
+          "dialogue": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "有些信不必送到谁手里。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "寄不出去的，就交给风。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "他松开手。纸页穿过巷口，没有回头。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_05": "postmaster"
+            },
+            "mainline_flags": {
+              "letter_05_recipient": "postmaster",
+              "letter_05_wind_receives": true,
+              "final_tone_release": true
+            },
+            "ending_progress_add": {
+              "ending_release": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_06",
+      "title": "巷尾的回声",
+      "summary": "一封藏在旧信箱夹层里的信，收信人写着“巷子本身”。只有在收集足够多没有说出口的话之后，它才会出现。",
+      "is_hidden": true,
+      "is_mainline": false,
+      "reward_stamp_id": "stamp_letter_06_echo",
+      "prerequisites": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_01"
+          },
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_02"
+          },
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_03"
+          },
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_04"
+          },
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_05"
+          },
+          {
+            "type": "clue_unlocked",
+            "clue_id": "clue_elder_old_stamp"
+          },
+          {
+            "type": "clue_unlocked",
+            "clue_id": "clue_unsent_goodbye"
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "clue_postscript_light",
+          "title": "信封背面的灯",
+          "description": "信封背面画着一盏很小的灯，只有等所有灯都熄灭之后才看得清。",
+          "clue_type": "normal",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_06"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "night"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "postmaster_idle_02"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "clue_hidden_echo",
+          "title": "巷子的回声",
+          "description": "天亮前，巷子会用自己的声音读一遍所有没有寄出的信。",
+          "clue_type": "hidden",
+          "unlock_conditions": {
+            "all": [
+              {
+                "type": "letter_completed",
+                "letter_id": "letter_06"
+              },
+              {
+                "type": "time_of_day",
+                "in": [
+                  "day"
+                ]
+              },
+              {
+                "type": "dialogue_order",
+                "sequence": [
+                  "baker_idle_01"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "recipients": [
+        {
+          "npc_id": "postmaster",
+          "branch_id": "letter_06_postmaster_release",
+          "tone_tag": "release",
+          "tone_label": "释然",
+          "summary": "老周读完那封写给巷子的信，关掉邮局最亮的一盏灯。黑暗里，巷尾传来极轻的回声。",
+          "dialogue": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "写给巷子的信，得等灯都熄了才读得清。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "他关掉邮局最亮的一盏灯。黑暗里，巷尾传来极轻的回声。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "巷子听见了。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_06": "postmaster"
+            },
+            "mainline_flags": {
+              "letter_06_recipient": "postmaster",
+              "letter_06_lane_heard": true,
+              "hidden_letter_delivered": true
+            },
+            "ending_progress_add": {
+              "ending_hidden": 5
+            }
+          }
+        },
+        {
+          "npc_id": "watchmaker",
+          "branch_id": "letter_06_watchmaker_bittersweet",
+          "tone_tag": "bittersweet_regret",
+          "tone_label": "温柔遗憾",
+          "summary": "陆叔把信放在钟表之间，任秒针走过没有约好的时间。他第一次承认，有些时刻不需要被修好。",
+          "dialogue": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "原来回声，也是时间的一种。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "他给一只停在八点十七分的表上了弦，却没有把时间拨回去。"
+            },
+            {
+              "speaker": "修表匠陆叔",
+              "text": "让它再走一段吧。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_06": "watchmaker"
+            },
+            "mainline_flags": {
+              "letter_06_recipient": "watchmaker",
+              "letter_06_time_echoed": true,
+              "hidden_letter_delivered": true
+            },
+            "ending_progress_add": {
+              "ending_hidden": 5
+            }
+          }
+        },
+        {
+          "npc_id": "baker",
+          "branch_id": "letter_06_baker_warm",
+          "tone_tag": "warm_joy",
+          "tone_label": "温暖喜悦",
+          "summary": "阿岚在黎明前读完信，把第一炉面包分给早起的邻居。巷子醒来时，闻起来像刚出炉的面包。",
+          "dialogue": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "天亮前我听见巷子回声了。"
+            },
+            {
+              "speaker": "面包师阿岚",
+              "text": "像很多人一起说：没关系，慢慢来。"
+            },
+            {
+              "speaker": "旁白",
+              "text": "巷子醒来时，闻起来像刚出炉的面包。"
+            }
+          ],
+          "effects": {
+            "choices": {
+              "letter_06": "baker"
+            },
+            "mainline_flags": {
+              "letter_06_recipient": "baker",
+              "letter_06_warm_dawn": true,
+              "hidden_letter_delivered": true
+            },
+            "ending_progress_add": {
+              "ending_hidden": 5
+            }
+          }
+        }
+      ],
+      "unlocks_areas": [
+        "hidden_ferry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Godot 4 import/cache files
+.godot/
+
+# Local editor state
+*.tmp
+.DS_Store
+
+# Exported builds
+build/
+export.cfg
+
+# GitHub Actions local build/cache
+.ci/

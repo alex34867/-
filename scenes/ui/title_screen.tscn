@@ -1,0 +1,227 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="Theme" path="res://themes/panel_theme.tres" id="2_theme"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.06, 0.085, 1)
+
+[node name="TopBand" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.16, 0.13, 0.15, 1)
+
+[node name="BottomBand" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.16, 0.13, 0.15, 1)
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.2
+anchor_top = 0.08
+anchor_right = 0.8
+anchor_bottom = 0.92
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Kicker" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63, 0.58, 0.48, 1)
+theme_override_font_sizes/font_size = 9
+text = "一 封 没 有 地 址 的 信"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.78, 0.43, 1)
+theme_override_font_sizes/font_size = 30
+text = "巷 弄 信 差"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.74, 0.66, 1)
+theme_override_font_sizes/font_size = 9
+text = "把心意送到它该去的地方。"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SaveSummary" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.6, 1)
+theme_override_font_sizes/font_size = 9
+text = "尚无旅程记录"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="StartButton" type="Button" parent="MainPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "进入小镇"
+
+[node name="GalleryButton" type="Button" parent="MainPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "结局画廊"
+
+[node name="QuitButton" type="Button" parent="MainPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "退出游戏"
+
+[node name="Footer" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47, 0.44, 0.4, 1)
+theme_override_font_sizes/font_size = 8
+text = "本地存档 · 没有网络连接"
+horizontal_alignment = 1
+
+[node name="GalleryRoot" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="GalleryRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.015, 0.012, 0.02, 0.7)
+
+[node name="GalleryPanel" type="PanelContainer" parent="GalleryRoot"]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.06
+anchor_right = 0.95
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="GalleryRoot/GalleryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="GalleryRoot/GalleryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="GalleryRoot/GalleryPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.78, 0.43, 1)
+theme_override_font_sizes/font_size = 15
+text = "结局画廊"
+
+[node name="Spacer" type="Control" parent="GalleryRoot/GalleryPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseHint" type="Label" parent="GalleryRoot/GalleryPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.6, 0.52, 1)
+theme_override_font_sizes/font_size = 8
+text = "Esc 返回"
+
+[node name="Summary" type="Label" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 9
+text = "已解锁 0 / 4"
+
+[node name="Separator" type="HSeparator" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Content" type="HBoxContainer" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Scroll" type="ScrollContainer" parent="GalleryRoot/GalleryPanel/Margin/VBox/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
+horizontal_scroll_mode = 0
+
+[node name="EndingList" type="VBoxContainer" parent="GalleryRoot/GalleryPanel/Margin/VBox/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="DetailBox" type="VBoxContainer" parent="GalleryRoot/GalleryPanel/Margin/VBox/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Detail" type="Label" parent="GalleryRoot/GalleryPanel/Margin/VBox/Content/DetailBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.86, 0.82, 0.74, 1)
+theme_override_font_sizes/font_size = 9
+text = "从左侧选择一项结局。"
+autowrap_mode = 3
+
+[node name="FooterSeparator" type="HSeparator" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="GalleryRoot/GalleryPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+text = "返回标题"
+
+[connection signal="pressed" from="MainPanel/Margin/VBox/Buttons/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/Buttons/GalleryButton" to="." method="_on_gallery_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/Buttons/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="GalleryRoot/GalleryPanel/Margin/VBox/CloseButton" to="." method="_close_gallery"]

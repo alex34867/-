@@ -1,0 +1,123 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area_backdrop.gd" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/npc_spawner.gd" id="3_npc_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/components/spawn_point.tscn" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/components/edge_portal.tscn" id="5_edge"]
+[ext_resource type="PackedScene" path="res://scenes/components/day_night_lighting.tscn" id="6_lighting"]
+[ext_resource type="Script" path="res://scripts/components/ambience_zone.gd" id="7_ambience"]
+[ext_resource type="PackedScene" path="res://scenes/components/ambient_particles.tscn" id="8_particles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(660, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(20, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_water"]
+size = Vector2(280, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_water"]
+size = Vector2(640, 60)
+
+[node name="Dock" type="Node2D" groups=["gameplay_world"]]
+script = ExtResource("1_backdrop")
+style = "dock"
+
+[node name="DayNightLighting" parent="." instance=ExtResource("6_lighting")]
+
+[node name="AmbienceZone" type="Node" parent="."]
+script = ExtResource("7_ambience")
+track = "dock_water"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SpawnFromWaterside" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(320, 80)
+spawn_id = "from_waterside"
+
+[node name="SpawnFromFerry" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(540, 190)
+spawn_id = "from_ferry"
+
+[node name="WorldCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BoundaryTop" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, -10)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryBottom" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, 370)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryLeft" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="BoundaryRight" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="WaterTopLeft" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(140, 50)
+shape = SubResource("RectangleShape2D_top_water")
+
+[node name="WaterTopRight" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(500, 50)
+shape = SubResource("RectangleShape2D_top_water")
+
+[node name="WaterBottom" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, 330)
+shape = SubResource("RectangleShape2D_bottom_water")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 80)
+
+[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("3_npc_spawner")
+location_id = "dock"
+
+[node name="EdgeToWaterside" parent="." instance=ExtResource("5_edge")]
+position = Vector2(320, 18)
+target_scene = "res://scenes/world/waterside_alley.tscn"
+target_spawn = "from_dock"
+edge_label = "↑ 临水小巷"
+
+[node name="HiddenFerryGate" parent="." instance=ExtResource("5_edge")]
+position = Vector2(618, 190)
+target_scene = "res://scenes/world/hidden_ferry.tscn"
+target_spawn = "from_dock"
+required_area_id = "hidden_ferry"
+edge_label = "→ 晚风旧渡口"
+
+[node name="GlintsTop" parent="." instance=ExtResource("8_particles")]
+z_index = 1
+effect = "water_glints"
+spawn_rect = Rect2(0, 0, 640, 100)
+count = 10
+seed_value = 31
+
+[node name="GlintsBottom" parent="." instance=ExtResource("8_particles")]
+z_index = 1
+effect = "water_glints"
+spawn_rect = Rect2(0, 300, 640, 60)
+count = 6
+seed_value = 32
+
+[node name="DockSign" type="Label" parent="."]
+z_index = 2
+offset_left = 244.0
+offset_top = 210.0
+offset_right = 396.0
+offset_bottom = 230.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.93, 0.82, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "旧码头 · 晚风渡口方向"
+horizontal_alignment = 1
+vertical_alignment = 1

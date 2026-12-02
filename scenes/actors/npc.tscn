@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/npc.gd" id="1_npc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(16, 12)
+
+[node name="NPC" type="StaticBody2D" groups=["interactables"]]
+z_index = 4
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_npc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="NameLabel" type="Label" parent="."]
+z_index = 2
+offset_left = -60.0
+offset_top = -49.0
+offset_right = 60.0
+offset_bottom = -33.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

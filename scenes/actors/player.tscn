@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/interaction_sensor.gd" id="2_sensor"]
+[ext_resource type="Script" path="res://scripts/components/interaction_prompt_icon.gd" id="3_prompt_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 26.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+z_index = 5
+collision_layer = 1
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -14)
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+
+[node name="InteractionSensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_sensor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionSensor"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PromptIcon" type="Node2D" parent="."]
+visible = false
+z_index = 21
+position = Vector2(0, -68)
+script = ExtResource("3_prompt_icon")
+
+[node name="InteractionPrompt" type="Label" parent="."]
+visible = false
+z_index = 20
+offset_left = -48.0
+offset_top = -51.0
+offset_right = 48.0
+offset_bottom = -35.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "E  交谈"
+horizontal_alignment = 1
+vertical_alignment = 1

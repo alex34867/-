@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/post_office.gd" id="1_post_office"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/npc_spawner.gd" id="3_npc_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/components/spawn_point.tscn" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/components/scene_portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" path="res://scenes/components/day_night_lighting.tscn" id="6_lighting"]
+[ext_resource type="Script" path="res://scripts/components/ambience_zone.gd" id="7_ambience"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(660, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(20, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
+size = Vector2(140, 22)
+
+[node name="PostOffice" type="Node2D" groups=["gameplay_world"]]
+script = ExtResource("1_post_office")
+
+[node name="DayNightLighting" parent="." instance=ExtResource("6_lighting")]
+
+[node name="AmbienceZone" type="Node" parent="."]
+script = ExtResource("7_ambience")
+track = "bookstore_quiet"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SpawnFromTown" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(320, 250)
+spawn_id = "from_town"
+
+[node name="WorldCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BoundaryTop" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, -10)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryBottom" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(320, 370)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BoundaryLeft" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="BoundaryRight" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="CounterBlock" type="CollisionShape2D" parent="WorldCollision"]
+position = Vector2(452, 137)
+shape = SubResource("RectangleShape2D_counter")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 250)
+
+[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("3_npc_spawner")
+location_id = "post_office"
+
+[node name="BackToTownDoor" parent="." instance=ExtResource("5_portal")]
+position = Vector2(320, 332)
+target_scene = "res://scenes/world/town.tscn"
+target_spawn = "from_post_office"
+prompt_text = "E  回到巷子"
+
+[node name="CounterLabel" type="Label" parent="."]
+z_index = 2
+offset_left = 392.0
+offset_top = 129.0
+offset_right = 512.0
+offset_bottom = 145.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.99, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "寄信 · 取信"
+horizontal_alignment = 1
+vertical_alignment = 1

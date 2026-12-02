@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "_comment": "四类结局。前三类由第五封信的最终收信分支决定；隐藏结局需要完成隐藏信件并找到回声线索。",
+  "endings": [
+    {
+      "id": "ending_warm",
+      "title": "灯火有人等",
+      "tone": "温暖",
+      "hidden": false,
+      "priority": 10,
+      "accent_color": "#e8c36a",
+      "description": "最后那封道别信被交到了还站在光里的人手中。花店、面包房和巷口的灯一盏接一盏亮起来，像小镇在轻轻回答：我还在。",
+      "conditions": {
+        "all": [
+          {
+            "type": "mainline_flag",
+            "key": "final_tone_warm",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ending_regret",
+      "title": "雨停以后",
+      "tone": "温柔遗憾",
+      "hidden": false,
+      "priority": 10,
+      "accent_color": "#8aa0c8",
+      "description": "阿婆读完了那封迟到的信，也读完了那些来不及说出口的话。想念没有被抹去，但她把信收好、把面吃完，也把第二天的窗打开了。巷口的灯照常亮着，温柔地照着继续生活的人。",
+      "conditions": {
+        "all": [
+          {
+            "type": "mainline_flag",
+            "key": "final_tone_regret",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ending_release",
+      "title": "风替你收信",
+      "tone": "释然",
+      "hidden": false,
+      "priority": 50,
+      "accent_color": "#b8c6b0",
+      "description": "老周把信交给夜风。没有地址的字句终于有了去处，而你第一次觉得，巷尾的回声并不是在等人回答。",
+      "conditions": {
+        "all": [
+          {
+            "type": "mainline_flag",
+            "key": "final_tone_release",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ending_hidden",
+      "title": "巷尾的回声",
+      "tone": "隐藏",
+      "hidden": true,
+      "priority": 100,
+      "accent_color": "#c78be0",
+      "description": "你听见了巷子藏起来的那封回信。所有没有寄出的心意在此刻连成一条路，通向灯火照不到的深处，也通向每一个终于被听见的清晨。",
+      "conditions": {
+        "all": [
+          {
+            "type": "letter_completed",
+            "letter_id": "letter_06"
+          },
+          {
+            "type": "clue_unlocked",
+            "clue_id": "clue_hidden_echo"
+          },
+          {
+            "type": "mainline_flag",
+            "key": "hidden_echo_understood",
+            "equals": true
+          }
+        ]
+      }
+    }
+  ]
+}

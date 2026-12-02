@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "_comment": "六位小镇居民。每人包含日常闲聊、普通线索对话、隐藏线索对话，以及其可接收信件分支的专属收尾对话。",
+  "npcs": [
+    {
+      "id": "elder",
+      "name": "巷口阿婆",
+      "avatar_placeholder": "portrait_elder_round",
+      "placeholder_color": "#8f6b50",
+      "location": {
+        "scene_id": "town",
+        "x": 250,
+        "y": 216
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "elder_idle_01",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "风一吹，巷口的灯就晃。"
+            }
+          ]
+        },
+        {
+          "id": "elder_idle_02",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "慢慢走。信不催人。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "elder_clue_old_stamp",
+          "clue_id": "clue_elder_old_stamp",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "这张旧邮票是他最后一次寄信时留下的。"
+            },
+            {
+              "speaker": "巷口阿婆",
+              "text": "缺口是我剪的。那天我们约好，谁先走，谁就少一角。现在看，像给彼此留了一点空。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_old_stamp_story": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 4
+            }
+          }
+        },
+        {
+          "id": "elder_clue_anniversary",
+          "clue_id": "clue_elder_anniversary",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "满天星啊，老头子以前每年都买。"
+            },
+            {
+              "speaker": "巷口阿婆",
+              "text": "他说花小，拿在手里不累。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_anniversary": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 2
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "elder_close_letter_01",
+          "letter_id": "letter_01",
+          "branch_id": "letter_01_elder_regret",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "谢谢你。今晚我会给自己泡杯热茶。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "elder_close_letter_03",
+          "letter_id": "letter_03",
+          "branch_id": "letter_03_elder_regret",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "下次路过，进来坐坐。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "elder_close_letter_05",
+          "letter_id": "letter_05",
+          "branch_id": "letter_05_elder_regret",
+          "lines": [
+            {
+              "speaker": "巷口阿婆",
+              "text": "明天早上，我会先把窗打开。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "baker",
+      "name": "面包师阿岚",
+      "avatar_placeholder": "portrait_baker_apron",
+      "placeholder_color": "#a9763f",
+      "location": {
+        "scene_id": "town",
+        "x": 180,
+        "y": 188
+      },
+      "schedule": [
+        "day"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "baker_idle_01",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "桂花糖刚出锅，小心烫。"
+            }
+          ]
+        },
+        {
+          "id": "baker_idle_02",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "白天的巷子，比夜里好认路。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "baker_clue_hidden_echo",
+          "clue_id": "clue_hidden_echo",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "天亮前我听见巷子回声了。"
+            },
+            {
+              "speaker": "面包师阿岚",
+              "text": "像很多人一起说：没关系，慢慢来。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "hidden_echo_understood": true
+            },
+            "ending_progress_add": {
+              "ending_hidden": 20
+            }
+          }
+        },
+        {
+          "id": "baker_clue_bakery_light",
+          "clue_id": "clue_bakery_light",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "后窗那盏灯，是给夜班客人留的。"
+            },
+            {
+              "speaker": "面包师阿岚",
+              "text": "她每次都坐靠窗的位置，吃完面包才走。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "saw_bakery_light": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 2
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "baker_close_letter_01",
+          "letter_id": "letter_01",
+          "branch_id": "letter_01_baker_warm",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "下次她来，我会假装没看见她哭。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "baker_close_letter_06",
+          "letter_id": "letter_06",
+          "branch_id": "letter_06_baker_warm",
+          "lines": [
+            {
+              "speaker": "面包师阿岚",
+              "text": "天亮了，先吃口热的。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "postmaster",
+      "name": "夜班邮差老周",
+      "avatar_placeholder": "portrait_postman_lantern",
+      "placeholder_color": "#526f73",
+      "location": {
+        "scene_id": "post_office",
+        "x": 445,
+        "y": 200
+      },
+      "schedule": [
+        "night"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "postmaster_idle_01",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "夜班邮局只收一种信——没有地址的。"
+            }
+          ]
+        },
+        {
+          "id": "postmaster_idle_02",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "灯亮着，就还有人等信。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "postmaster_clue_last_bus",
+          "clue_id": "clue_last_bus",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "末班车那晚，我在窗口多等了一班。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "有些信到得太晚，但灯不能先灭。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_last_bus_story": true
+            },
+            "ending_progress_add": {
+              "ending_release": 2
+            }
+          }
+        },
+        {
+          "id": "postmaster_clue_postscript",
+          "clue_id": "clue_postscript_light",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "写给巷子的信，要等灯都熄了才读得清。"
+            },
+            {
+              "speaker": "夜班邮差老周",
+              "text": "有些邮戳不是日期，是回声。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_postscript": true
+            },
+            "ending_progress_add": {
+              "ending_hidden": 4
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "postmaster_close_letter_02",
+          "letter_id": "letter_02",
+          "branch_id": "letter_02_postmaster_regret",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "这封信，我替你收好。下次路过，进来坐坐。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "postmaster_close_letter_04",
+          "letter_id": "letter_04",
+          "branch_id": "letter_04_postmaster_release",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "明晚还有末班车。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "postmaster_close_letter_05",
+          "letter_id": "letter_05",
+          "branch_id": "letter_05_postmaster_release",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "风会替你收信。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "postmaster_close_letter_06",
+          "letter_id": "letter_06",
+          "branch_id": "letter_06_postmaster_release",
+          "lines": [
+            {
+              "speaker": "夜班邮差老周",
+              "text": "巷子听见了。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "florist",
+      "name": "花店阿澄",
+      "avatar_placeholder": "portrait_florist_ribbon",
+      "placeholder_color": "#b56f86",
+      "location": {
+        "scene_id": "town",
+        "x": 390,
+        "y": 218
+      },
+      "schedule": [
+        "day"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "florist_idle_01",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "早上来的花，要在太阳落山前喝够水。"
+            }
+          ]
+        },
+        {
+          "id": "florist_idle_02",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "每一束花都有自己的去处。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "florist_clue_flower_language",
+          "clue_id": "clue_flower_language",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "满天星不是告别，是“我还在”。"
+            },
+            {
+              "speaker": "花店阿澄",
+              "text": "只是有些人不肯抬头看。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_flower_language": true
+            },
+            "ending_progress_add": {
+              "ending_release": 2
+            }
+          }
+        },
+        {
+          "id": "florist_clue_goodbye",
+          "clue_id": "clue_florist_goodbye",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "道别用的花，不能太满。"
+            },
+            {
+              "speaker": "花店阿澄",
+              "text": "留一点空，风才进得来。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_florist_goodbye": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 2
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "florist_close_letter_03",
+          "letter_id": "letter_03",
+          "branch_id": "letter_03_florist_warm",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "原来花真的会替人说话。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "florist_close_letter_05",
+          "letter_id": "letter_05",
+          "branch_id": "letter_05_florist_warm",
+          "lines": [
+            {
+              "speaker": "花店阿澄",
+              "text": "活着的人，还要继续收花。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "watchmaker",
+      "name": "修表匠陆叔",
+      "avatar_placeholder": "portrait_watchmaker_loupe",
+      "placeholder_color": "#7a6b55",
+      "location": {
+        "scene_id": "town",
+        "x": 90,
+        "y": 220
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "watchmaker_idle_01",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "钟表慢一点不要紧，别停了就行。"
+            }
+          ]
+        },
+        {
+          "id": "watchmaker_idle_02",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "时间不催人，人总催自己。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "watchmaker_clue_stopped",
+          "clue_id": "clue_watch_stopped",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "八音盒的齿轮停在八点十七分。"
+            },
+            {
+              "speaker": "修表匠陆叔",
+              "text": "那天的钟，我故意拨慢了三分钟。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_stopped_watch": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 4
+            }
+          }
+        },
+        {
+          "id": "watchmaker_clue_ticket",
+          "clue_id": "clue_watch_ticket",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "那张车票是末班车的，背面写着“再等三分钟”。"
+            },
+            {
+              "speaker": "修表匠陆叔",
+              "text": "三分钟有时候很长，但它不会一直挡着路。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_last_bus_ticket": true
+            },
+            "ending_progress_add": {
+              "ending_release": 2
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "watchmaker_close_letter_02",
+          "letter_id": "letter_02",
+          "branch_id": "letter_02_watchmaker_release",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "有些东西留在原处，也是一种完整。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "watchmaker_close_letter_04",
+          "letter_id": "letter_04",
+          "branch_id": "letter_04_watchmaker_regret",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "时间修不好，但可以继续走。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "watchmaker_close_letter_06",
+          "letter_id": "letter_06",
+          "branch_id": "letter_06_watchmaker_bittersweet",
+          "lines": [
+            {
+              "speaker": "修表匠陆叔",
+              "text": "让它再走一段吧。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "librarian",
+      "name": "图书管理员小满",
+      "avatar_placeholder": "portrait_librarian_spectacles",
+      "placeholder_color": "#6d7e9a",
+      "location": {
+        "scene_id": "town",
+        "x": 300,
+        "y": 312
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": true,
+      "base_dialogues": [
+        {
+          "id": "librarian_idle_01",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "还书期限不重要，记得回来就好。"
+            }
+          ]
+        },
+        {
+          "id": "librarian_idle_02",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "故事慢慢读，不会跑。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [
+        {
+          "id": "librarian_clue_unsent_goodbye",
+          "clue_id": "clue_unsent_goodbye",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "这封道别信夹在一本没人借的书里。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "书页有折角，是有人读到一半不敢再读。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "不过现在，书已经回到书架上了。慢慢来就好。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_unsent_goodbye": true
+            },
+            "ending_progress_add": {
+              "ending_regret": 4
+            }
+          }
+        },
+        {
+          "id": "librarian_clue_slip",
+          "clue_id": "clue_library_slip",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "这张借书卡还夹着一页乐谱。"
+            },
+            {
+              "speaker": "图书管理员小满",
+              "text": "借书的人每次只借同一本，却从不带走。"
+            }
+          ],
+          "effects": {
+            "mainline_flags": {
+              "heard_library_slip": true
+            },
+            "ending_progress_add": {
+              "ending_warm": 2
+            }
+          }
+        }
+      ],
+      "delivery_dialogues": [
+        {
+          "id": "librarian_close_letter_02",
+          "letter_id": "letter_02",
+          "branch_id": "letter_02_librarian_warm",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "下周的故事会，我会放这首曲子。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "librarian_close_letter_03",
+          "letter_id": "letter_03",
+          "branch_id": "letter_03_librarian_release",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "书里会替我记得。"
+            }
+          ],
+          "effects": {}
+        },
+        {
+          "id": "librarian_close_letter_04",
+          "letter_id": "letter_04",
+          "branch_id": "letter_04_librarian_warm",
+          "lines": [
+            {
+              "speaker": "图书管理员小满",
+              "text": "故事里的他们，赶上了。"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "laundress",
+      "name": "临水阿禾",
+      "avatar_placeholder": "portrait_laundress_scarf",
+      "placeholder_color": "#6f8a86",
+      "location": {
+        "scene_id": "waterside_alley",
+        "x": 230,
+        "y": 200
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": false,
+      "base_dialogues": [
+        {
+          "id": "laundress_idle_01",
+          "lines": [
+            {
+              "speaker": "临水阿禾",
+              "text": "水声大的时候，说话要慢一点。"
+            }
+          ]
+        },
+        {
+          "id": "laundress_idle_02",
+          "lines": [
+            {
+              "speaker": "临水阿禾",
+              "text": "衣服晾在风里，心事也晒一晒。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [],
+      "delivery_dialogues": []
+    },
+    {
+      "id": "bookseller",
+      "name": "旧书店老板闻舟",
+      "avatar_placeholder": "portrait_bookseller_glasses",
+      "placeholder_color": "#8a7157",
+      "location": {
+        "scene_id": "old_bookstore",
+        "x": 460,
+        "y": 190
+      },
+      "schedule": [
+        "day"
+      ],
+      "can_provide_hidden_clue": false,
+      "base_dialogues": [
+        {
+          "id": "bookseller_idle_01",
+          "lines": [
+            {
+              "speaker": "旧书店老板闻舟",
+              "text": "书不会催人，翻到哪页都可以。"
+            }
+          ]
+        },
+        {
+          "id": "bookseller_idle_02",
+          "lines": [
+            {
+              "speaker": "旧书店老板闻舟",
+              "text": "旧书里常夹着别人忘记的天气。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [],
+      "delivery_dialogues": []
+    },
+    {
+      "id": "dockman",
+      "name": "码头老郑",
+      "avatar_placeholder": "portrait_dockman_cap",
+      "placeholder_color": "#596f73",
+      "location": {
+        "scene_id": "dock",
+        "x": 220,
+        "y": 190
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": false,
+      "base_dialogues": [
+        {
+          "id": "dockman_idle_01",
+          "lines": [
+            {
+              "speaker": "码头老郑",
+              "text": "船靠岸之前，先听一会儿水。"
+            }
+          ]
+        },
+        {
+          "id": "dockman_idle_02",
+          "lines": [
+            {
+              "speaker": "码头老郑",
+              "text": "码头的风比巷子里的大，心事会被吹散一点。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [],
+      "delivery_dialogues": []
+    },
+    {
+      "id": "ferryman",
+      "name": "晚风渡口的老艄公",
+      "avatar_placeholder": "portrait_ferryman_strawhat",
+      "placeholder_color": "#5f5b76",
+      "location": {
+        "scene_id": "hidden_ferry",
+        "x": 200,
+        "y": 280
+      },
+      "schedule": [
+        "day",
+        "night"
+      ],
+      "can_provide_hidden_clue": false,
+      "base_dialogues": [
+        {
+          "id": "ferryman_idle_01",
+          "lines": [
+            {
+              "speaker": "晚风渡口的老艄公",
+              "text": "这条渡口很久没有客人了。"
+            }
+          ]
+        },
+        {
+          "id": "ferryman_idle_02",
+          "lines": [
+            {
+              "speaker": "晚风渡口的老艄公",
+              "text": "上船前不用说话，晚风会先问好。"
+            }
+          ]
+        }
+      ],
+      "clue_dialogues": [],
+      "delivery_dialogues": []
+    }
+  ]
+}
